@@ -5654,11 +5654,13 @@ function setAudioStatus(msg, isError) {
 }
 
 function getTrackUrl(key) {
-  if (localBlobUrl[key]) return localBlobUrl[key];
-  if (resolvedTrackUrl[key]) return resolvedTrackUrl[key];
-  const tr = CHEONTAE_TRACKS[key] || CHEONTAE_TRACKS.ost;
-  const idx = trackSourceIdx[key] || 0;
-  return (tr.sources && tr.sources[idx]) ? tr.sources[idx] : tr.sources[0];
+  const fileMap = {
+    ost: "./audio_ost.mp3",
+    ost2: "./audio_ost2.mp3",
+    anthem: "./audio_anthem.mp3",
+    march: "./audio_march.mp3"
+  };
+  return fileMap[key] || fileMap.ost;
 }
 
 async function probeTrackUrl(key) {
