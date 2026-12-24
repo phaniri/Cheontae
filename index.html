@@ -3652,6 +3652,420 @@ body.dark-mode .wb-wrap { background: #1a1817; border-color: #38302b; }
   width: 15px; height: 15px; border-radius: 50%; text-align: center; line-height: 15px; margin-left: 3px;
 }
 
+
+
+/* =========================================================================
+   v26.2 MOBILE READABILITY & UNOBTRUSIVE AUDIO PLAYER OVERHAUL
+   ========================================================================= */
+html, body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Table horizontal scroll container for narrow screens */
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 12px 0 16px;
+  border-radius: 4px;
+}
+.table-scroll-wrap > table.wiki-table {
+  margin: 0 !important;
+}
+
+/* Sleek, unobtrusive floating audio dock (collapsed mini-pill & dismissible) */
+.v23-anthem-dock.dock-hidden {
+  display: none !important;
+}
+.v23-anthem-dock.collapsed {
+  width: auto !important;
+  max-width: calc(100vw - 24px) !important;
+  border-radius: 999px !important;
+  background: rgba(11, 18, 34, 0.86);
+  border-color: rgba(212, 166, 53, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.v23-anthem-dock.collapsed:hover {
+  background: rgba(11, 18, 34, 0.96);
+}
+.v23-dock-mini {
+  padding: 5px 8px 5px 6px !important;
+  gap: 6px !important;
+}
+.v23-mini-playbtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0b162b;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+.v23-mini-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.v23-mini-closebtn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+.v23-mini-closebtn:hover {
+  background: rgba(239, 68, 68, 0.6);
+  color: #fff;
+}
+
+/* Mobile-First Responsive Readability (<= 768px) */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  /* Unstick the tall multi-row header so 100% of mobile viewport is for reading */
+  .wiki-topbar {
+    position: static !important;
+  }
+  .wiki-topbar-inner {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .wiki-logo {
+    font-size: 16.5px;
+    gap: 6px;
+  }
+  .wiki-logo svg.ct-wiki-svg {
+    width: 28px;
+    height: 28px;
+  }
+  .wiki-logo-badge {
+    display: none;
+  }
+  .top-nav-links {
+    margin-left: auto;
+    gap: 4px !important;
+  }
+  .top-nav-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  #wideToggleBtn {
+    display: none !important;
+  }
+
+  /* Full-width 3-column category switcher */
+  .v22-cat-tabs {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+  }
+  .v22-cat-btn {
+    padding: 7px 4px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  /* Full-width search bar */
+  .search-wrap {
+    order: 4;
+    margin-left: 0;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .search-input {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+
+  /* Single-line horizontally scrollable subnav ribbon (no more 4-row wall!) */
+  .v22-subnav-inner {
+    padding: 6px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .v22-subnav-inner::-webkit-scrollbar {
+    display: none;
+  }
+  .v22-sub-group.active {
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 6px;
+  }
+  .v22-sub-label {
+    display: none;
+  }
+  .v22-sub-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Main article container & typography */
+  .wiki-container {
+    padding: 0 8px;
+    margin: 10px auto 76px;
+    gap: 12px;
+  }
+  .wiki-main-card {
+    padding: 15px 13px 26px !important;
+    border-radius: 6px;
+  }
+  .doc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  .doc-title {
+    font-size: 22px;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .doc-meta-right {
+    text-align: left;
+    width: 100%;
+  }
+  .last-edited {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .category-box {
+    font-size: 12px;
+    padding: 6px 9px;
+    line-height: 1.6;
+  }
+  .notice-frame, .warn-box, .judicial-box {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.64;
+  }
+  .wiki-h2 {
+    font-size: 18px;
+    margin: 20px 0 10px;
+    padding: 6px 2px 5px;
+  }
+  .wiki-h3 {
+    font-size: 15.5px;
+    margin: 16px 0 8px;
+  }
+  .wiki-quote {
+    padding: 10px 12px;
+    font-size: 13.6px;
+    line-height: 1.65;
+  }
+  .wiki-list {
+    padding-left: 18px;
+  }
+  .toc-box {
+    padding: 10px 13px;
+    min-width: 0;
+  }
+
+  /* Tables: readable minimum width inside scroll container, no 1-char vertical squishing */
+  .wiki-table {
+    font-size: 12.8px;
+    line-height: 1.5;
+  }
+  .table-scroll-wrap > .wiki-table {
+    min-width: 480px;
+  }
+  .wiki-table th, .wiki-table td {
+    padding: 7px 8px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .infobox {
+    width: 100% !important;
+    font-size: 13px;
+  }
+  .infobox td, .infobox th {
+    padding: 6px 8px;
+    word-break: break-word;
+  }
+  .infobox-title .ko-name {
+    font-size: 19px;
+  }
+  code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Grids: zero horizontal overflow */
+  .char-grid,
+  .evidence-grid,
+  .photo-grid,
+  .v5-photo-grid,
+  .precoup-grid,
+  .spec-grid,
+  .rank-compare-grid,
+  .arch-grid,
+  .yt-playlist-bar,
+  .ig-feed {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+  .logo-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .navbox-top-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .navbox-cell {
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+
+  /* Compact Audio Suite Banner on Home Page */
+  .v24-audio-suite {
+    padding: 12px;
+    margin: 10px 0 14px;
+  }
+  .v24-as-title {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  .v24-as-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .v24-as-card {
+    padding: 9px 10px;
+  }
+  .v24-as-desc {
+    display: none;
+  }
+  .v24-as-name {
+    font-size: 13px;
+  }
+  .v24-as-btn {
+    padding: 6px 8px;
+    font-size: 11.8px;
+  }
+
+  /* Community & News: horizontal scrollable tabs so posts appear immediately */
+  .comm-tabs-group .comm-tabs,
+  .news-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .comm-tabs-group .comm-tabs::-webkit-scrollbar,
+  .news-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .comm-tabs-group .comm-tab,
+  .news-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .comm-detail-pane,
+  .news-detail-pane {
+    padding: 14px 12px 22px !important;
+  }
+  .news-headline {
+    font-size: 19px !important;
+    line-height: 1.35;
+  }
+  .news-body p {
+    font-size: 14.5px !important;
+    line-height: 1.75;
+  }
+  .fm-float-nav {
+    display: none !important;
+  }
+  .comm-v23-urlbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footnote popup anchored cleanly at bottom on mobile */
+  .fn-popup {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 14px !important;
+    top: auto !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  /* Floating Audio Dock on Mobile: tiny when collapsed, clean bottom card when expanded */
+  .v23-anthem-dock {
+    right: 10px;
+    bottom: 10px;
+  }
+  .v23-anthem-dock:not(.collapsed) {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .v23-dock-vol {
+    display: none !important;
+  }
+  .v24-track-pills {
+    gap: 3px;
+    padding: 5px 8px 0;
+  }
+  .v24-tpill {
+    font-size: 11px;
+    padding: 5px 3px;
+  }
+  .v23-dock-body {
+    padding: 8px 10px 10px;
+  }
+  .v23-dock-play {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .v24-as-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 </style>
 </head>
 <body data-theme="cheontae">
@@ -3814,7 +4228,7 @@ body.dark-mode .wb-wrap { background: #1a1817; border-color: #38302b; }
 
 <!-- v23.0 Global Official Anthem Mini Player (Persists Across All Pages) -->
 <audio id="globalAnthemAudio" preload="metadata"></audio>
-<div id="v23AnthemDock" class="v23-anthem-dock v24-dock" role="region" aria-label="천태국 공식 4대 음원 플레이어">
+<div id="v23AnthemDock" class="v23-anthem-dock v24-dock collapsed" role="region" aria-label="천태국 공식 4대 음원 플레이어">
   <div id="v24LyricsDrawer" class="v24-lyrics-drawer">
     <div class="v24-ld-hd">
       <span id="v24LyricsTitle">📜 공식 가사</span>
@@ -3822,10 +4236,13 @@ body.dark-mode .wb-wrap { background: #1a1817; border-color: #38302b; }
     </div>
     <div id="v24LyricsBody" class="v24-ld-body"></div>
   </div>
-  <div class="v23-dock-mini" onclick="toggleAnthemDockCollapse(false)" title="플레이어 펼치기">
-    <span class="v23-eq"><span></span><span></span><span></span></span>
-    <span id="dockMiniTitle">🎵 천태국 4대 음원</span>
-    <span id="dockMiniState" style="color:#fff;">▶</span>
+  <div class="v23-dock-mini" title="클릭하여 플레이어 펼치기">
+    <button type="button" class="v23-mini-playbtn" id="dockMiniState" onclick="event.stopPropagation(); toggleGlobalAnthem();" title="재생 / 일시정지">▶</button>
+    <div class="v23-mini-expand" onclick="toggleAnthemDockCollapse(false)">
+      <span class="v23-eq"><span></span><span></span><span></span></span>
+      <span id="dockMiniTitle">1주제가</span>
+    </div>
+    <button type="button" class="v23-mini-closebtn" onclick="event.stopPropagation(); hideAnthemDock(true);" title="플레이어 숨기기 (상단 🎵 버튼으로 다시 열기)">✕</button>
   </div>
   <div class="v23-dock-full">
     <div class="v23-dock-hd">
@@ -3833,10 +4250,13 @@ body.dark-mode .wb-wrap { background: #1a1817; border-color: #38302b; }
         <span class="v23-eq"><span></span><span></span><span></span></span>
         <div style="min-width:0;">
           <div class="v23-dock-song" id="dockSongTitle">제1주제가 — 두류산의 태양</div>
-          <div class="v23-dock-sub" id="dockSongSub">Track 1/4 · Official OST #1 (내장 MP3 · 3:34)</div>
+          <div class="v23-dock-sub" id="dockSongSub">Track 1/4 · Official OST #1 (MP3 · 3:34)</div>
         </div>
       </div>
-      <button type="button" class="v23-dock-minbtn" onclick="toggleAnthemDockCollapse(true)" title="최소화">—</button>
+      <div style="display:flex;gap:4px;flex-shrink:0;">
+        <button type="button" class="v23-dock-minbtn" onclick="toggleAnthemDockCollapse(true)" title="최소화">—</button>
+        <button type="button" class="v23-dock-minbtn" onclick="hideAnthemDock(true)" title="플레이어 숨기기">✕</button>
+      </div>
     </div>
     <div class="v24-track-pills">
       <button type="button" class="v24-tpill active" data-tk="ost" onclick="selectAnthemTrack('ost', true)">🎵 1주제가</button>
@@ -3845,6 +4265,11 @@ body.dark-mode .wb-wrap { background: #1a1817; border-color: #38302b; }
       <button type="button" class="v24-tpill" data-tk="march" onclick="selectAnthemTrack('march', true)">⚔️ 군가</button>
     </div>
     <div class="v23-dock-body">
+      <div id="dockAudioStatus" style="display:none;margin:0 0 6px;padding:6px 8px;border-radius:6px;background:rgba(220,38,38,0.18);border:1px solid rgba(248,113,113,0.45);color:#fecaca;font-size:11px;line-height:1.45;">
+        <span id="dockAudioStatusMsg"></span>
+        <button type="button" onclick="triggerLocalMp3Attach()" style="margin-left:6px;padding:2px 7px;border-radius:4px;border:1px solid #fca5a5;background:#7f1d1d;color:#fff;font-size:10.5px;cursor:pointer;">📂 로컬 MP3 연결</button>
+        <input type="file" id="dockLocalMp3Input" accept="audio/*" style="display:none;" onchange="handleLocalMp3Attach(event)">
+      </div>
       <div class="v23-dock-seek-row">
         <span class="v23-dock-time" id="dockCurTime">0:00</span>
         <input type="range" id="dockSeek" class="v23-dock-range" min="0" max="100" value="0" step="0.1" aria-label="재생 위치">
@@ -4498,6 +4923,13 @@ function renderDoc(docId, pushHash = true) {
 
   const article = document.getElementById("wikiArticle");
   article.innerHTML = doc.html;
+  article.querySelectorAll("table.wiki-table").forEach(tbl => {
+    if (tbl.parentElement && tbl.parentElement.classList.contains("table-scroll-wrap")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "table-scroll-wrap";
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
   autoLinkArticle(article, docId);
   if (typeof syncAnthemUI === 'function') syncAnthemUI();
   wireArticleInteractions(article, docId);
@@ -5116,8 +5548,36 @@ window.toggleXRt = function(id) { xRtState[id] = !xRtState[id]; initCheontaeX();
 
 
 // =========================================================================
-// v25.1 EXTERNAL MP3 OFFICIAL AUDIO ENGINE (GitHub Pages Optimized)
+// v26.1 RESILIENT EXTERNAL MP3 OFFICIAL AUDIO ENGINE (GitHub Pages + Local Fix)
 // =========================================================================
+function buildTrackCandidates(baseNames) {
+  const dirs = ["./audio/", "./", "./assets/", "./music/", "./mp3/"];
+  const out = [];
+  const seen = new Set();
+  function add(path) {
+    const encoded = encodeURI(path);
+    if (!seen.has(encoded)) {
+      seen.add(encoded);
+      out.push(encoded);
+    }
+  }
+  for (const dir of dirs) {
+    for (const name of baseNames) {
+      add(dir + name);
+      if (typeof name.normalize === "function") {
+        const nfc = name.normalize("NFC");
+        const nfd = name.normalize("NFD");
+        add(dir + nfc);
+        add(dir + nfd);
+      }
+      if (name.endsWith(".mp3")) {
+        add(dir + name.slice(0, -4) + ".MP3");
+      }
+    }
+  }
+  return out;
+}
+
 const CHEONTAE_TRACKS = {
   ost: {
     key: "ost",
@@ -5127,8 +5587,9 @@ const CHEONTAE_TRACKS = {
     title: "제1주제가 — 두류산의 태양",
     sub: "Track 1/4 · Official OST #1 (MP3 · 3:34)",
     mime: "audio/mpeg",
-    sources: ["./audio_ost1.mp3", "./audio/audio_ost1.mp3", "./천태국_.mp3", "./audio/천태국_.mp3"],
-    lyrics: "[천태국 공식 제1주제가 — 〈두류산의 태양〉]\n파일: 천태국_.mp3 (3:34) · Official OST #1 · CTBS 국영방송 × 국방부 군악대\n\n두류산 정상에 피어난 새벽빛\n차별 없는 세상을 외치던 그날의 약속\n타워 4층 광장을 지나 83층 정상까지\n\n흔들리던 밤을 넘어 하나로 뭉친 이름\n두류산의 태양 아래 천태국은 영원하리\n\n(※ 내장 공식 보컬 MP3 원곡 재생 중)"
+    expectedFiles: "audio/ost1.mp3",
+    sources: buildTrackCandidates(["ost1.mp3", "audio_ost1.mp3", "천태국_.mp3", "천태국.mp3"]),
+    lyrics: "[천태국 공식 제1주제가 — 〈두류산의 태양〉]\n파일: 천태국_.mp3 (3:34) · Official OST #1 · CTBS 국영방송 × 국방부 군악대\n\n두류산 정상에 피어난 새벽빛\n차별 없는 세상을 외치던 그날의 약속\n타워 4층 광장을 지나 83층 정상까지\n\n흔들리던 밤을 넘어 하나로 뭉친 이름\n두류산의 태양 아래 천태국은 영원하리\n\n(※ 공식 보컬 MP3 원곡 재생 중)"
   },
   ost2: {
     key: "ost2",
@@ -5138,7 +5599,8 @@ const CHEONTAE_TRACKS = {
     title: "제2주제가 — 두류산의 침묵",
     sub: "Track 2/4 · Official OST #2 발라드 (MP3 · 3:33)",
     mime: "audio/mpeg",
-    sources: ["./audio_ost2.mp3", "./audio/audio_ost2.mp3", "./천태국2.mp3", "./audio/천태국2.mp3"],
+    expectedFiles: "audio/ost2.mp3",
+    sources: buildTrackCandidates(["ost2.mp3", "audio_ost2.mp3", "천태국2.mp3", "천태국_2.mp3"]),
     lyrics: "[천태국 공식 제2주제가 — 〈두류산의 침묵〉]\n파일: 천태국2.mp3 (3:33) · Official OST #2 · 어쿠스틱 기타·피아노·스트링 여성 보컬 발라드\n\n[1절]\n눈부신 햇살이 비추는 길\n혼자서 걸어가고 있다\n아직은 쉴 곳도 없는 이 길\n그래도 걸어가고 있다\n\n말없는 나무가 흔들리고\n무언의 눈빛이 스쳐간다\n바람에 흩날리는 나뭇잎 하나\n두류산의 침묵 내게 말한다\n\n[후렴]\n길은 사라지지 않아\n내 곁에 남아 있어\n지금은 외로운 길\n이젠 괜찮아\n\n[2절]\n나뭇가지에 앉은 새 한 마리\n혼자서 소리 없이 있다\n여름이면 잊게 될 시간들을\n조용히 숲에 띄워 보낸다\n\n가만히 앉은 바위 위로\n무언의 눈빛이 스쳐간다\n한 곳에 멈춰 있는 나뭇잎 하나\n두류산의 침묵 내게 말한다\n\n[후렴]\n길은 사라지지 않아\n내 곁에 남아 있어\n지금은 고요한 길\n이젠 괜찮아\n\n[아웃트로]\n말없는 나무처럼 두류산의 침묵\n조용히 다가와 묻네\n그대는 누구인가요\n그대는 왜 이곳에 있나요\n그대가 가본 적 없는\n그 길을 향하여\n두류산의 침묵\n그저 가만히"
   },
   anthem: {
@@ -5149,7 +5611,8 @@ const CHEONTAE_TRACKS = {
     title: "공식 애국가 — 위대한 천태국",
     sub: "Track 3/4 · 장엄 오케스트라 대합창 (MP3 · 3:43)",
     mime: "audio/mpeg",
-    sources: ["./audio_anthem.mp3", "./audio/audio_anthem.mp3", "./천태국애국가3_이게제일나은듯.mp3", "./audio/천태국애국가3_이게제일나은듯.mp3"],
+    expectedFiles: "audio/anthem.mp3",
+    sources: buildTrackCandidates(["anthem.mp3", "audio_anthem.mp3", "천태국애국가3_이게제일나은듯.mp3", "천태국애국가3.mp3", "천태국애국가.mp3"]),
     lyrics: "[천태국 공식 애국가 — 〈위대한 천태국〉]\n파일: 천태국애국가3_이게제일나은듯.mp3 (3:43) · 장엄 오케스트라 · 중저음 대합창\n\n[1절]\n두류산 높은 마루 붉은 해가 솟을 때\n어둠을 뚫고 선 세 개의 별이 빛나네\n차별과 굴욕의 밤을 끝내려는 맹세로\n피와 땀을 모아 세운 우리의 조국 천태여\n\n[후렴]\n우뚝 솟은 타워 위에 깃발이 나부낀다\n흔들림 없는 헌정과 하나 된 인민의 뜻으로\n시련의 눈보라를 딛고 다시 일어선 땅\n영원토록 무너지지 않으리 위대한 천태국이여\n\n[2절]\n광장의 아픈 눈물과 무거운 침묵을 넘어\n갈라진 마음을 묶어 대통합을 이루었네\n누구도 꺾지 못할 강철 같은 연대로\n자유와 평등의 새벽을 스스로 열어 가노라\n\n[브릿지]\n운명을 두려워 마라 우리는 하나이니\n하늘이 굽어살피는 불멸의 이 강산\n\n[후렴]\n우뚝 솟은 타워 위에 깃발이 나부낀다\n흔들림 없는 헌정과 하나 된 인민의 뜻으로\n시련의 눈보라를 딛고 다시 일어선 땅\n영원토록 무너지지 않으리 위대한 천태국이여\n\n[아웃트로]\n만세 천태국이여\n영원하라 우리의 조국이여"
   },
   march: {
@@ -5160,28 +5623,87 @@ const CHEONTAE_TRACKS = {
     title: "공식 군가 — 천태국 국군 진군곡",
     sub: "Track 4/4 · 전시통합사령부 행진곡 (MP3 · 3:10)",
     mime: "audio/mpeg",
-    sources: ["./audio_march.mp3", "./audio/audio_march.mp3", "./천태국군가3.mp3", "./audio/천태국군가3.mp3"],
+    expectedFiles: "audio/march.mp3",
+    sources: buildTrackCandidates(["march.mp3", "audio_march.mp3", "천태국군가3.mp3", "천태국군가.mp3"]),
     lyrics: "[천태국 공식 군가 — 〈천태국 국군 진군곡〉]\n파일: 천태국군가3.mp3 (3:10) · 전시통합사령부 공식 군가 · 혼성 대합창 & 군악대 행진곡\n\n[1절]\n두류산 찬 바람을 뚫고 일어선 전사들\n철갑보다 단단한 가슴에 조국을 새겼다\n한 번 내디딘 발걸음 결코 물러섬 없으리\n타워 광장 하늘 아래 승리를 맹세한다\n\n[후렴]\n전진하라 천태의 강철 대오여\n대지를 울리는 발걸음으로 어둠을 깨뜨려라\n우리의 가족과 주권을 건드린 자 누구냐\n천태국 국군의 이름으로 끝까지 격멸하리라\n\n[2절]\n일흔두 시간의 위기도 우리를 꺾지 못했다\n거짓과 음모의 장막을 맨손으로 찢어발겨라\n성스러운 방패가 되어 조국의 영토를 지키고\n정의의 창검을 들어 북녘의 밤을 가르자\n\n[후렴]\n전진하라 천태의 강철 대오여\n대지를 울리는 발걸음으로 어둠을 깨뜨려라\n우리의 가족과 주권을 건드린 자 누구냐\n천태국 국군의 이름으로 끝까지 격멸하리라\n\n[브릿지]\n한 치의 물러섬도 없다\n두류산의 이름으로 맹세한다\n전군, 북진 준비하라!\n\n[최종 후렴]\n전진하라 천태의 강철 대오여\n대지를 울리는 발걸음으로 어둠을 깨뜨려라\n승리의 깃발을 저 높은 하늘에 꽂을 때까지\n무적의 천태국 국군이여 영원히 진군하라\n\n[아웃트로]\n진군하라! 천태국!\n진군하라! 천태국!"
   }
 };
 const CHEONTAE_TRACK_ORDER = ["ost", "ost2", "anthem", "march"];
 let currentTrackKey = "ost";
 let trackSourceIdx = { ost: 0, ost2: 0, anthem: 0, march: 0 };
+let resolvedTrackUrl = { ost: null, ost2: null, anthem: null, march: null };
+let localBlobUrl = { ost: null, ost2: null, anthem: null, march: null };
+let trackExhausted = { ost: false, ost2: false, anthem: false, march: false };
 let wantAutoPlay = false;
 let anthemReady = false;
 
+function setAudioStatus(msg, isError) {
+  const box = document.getElementById("dockAudioStatus");
+  const textEl = document.getElementById("dockAudioStatusMsg");
+  if (!box || !textEl) return;
+  if (!msg) {
+    box.style.display = "none";
+    textEl.textContent = "";
+  } else {
+    box.style.display = "block";
+    box.style.background = isError ? "rgba(220,38,38,0.22)" : "rgba(37,99,235,0.22)";
+    box.style.borderColor = isError ? "rgba(248,113,113,0.5)" : "rgba(147,197,253,0.5)";
+    box.style.color = isError ? "#fecaca" : "#dbeafe";
+    textEl.textContent = msg;
+  }
+}
+
 function getTrackUrl(key) {
+  if (localBlobUrl[key]) return localBlobUrl[key];
+  if (resolvedTrackUrl[key]) return resolvedTrackUrl[key];
   const tr = CHEONTAE_TRACKS[key] || CHEONTAE_TRACKS.ost;
   const idx = trackSourceIdx[key] || 0;
-  const raw = (tr.sources && tr.sources[idx]) ? tr.sources[idx] : tr.sources[0];
-  return encodeURI(raw);
+  return (tr.sources && tr.sources[idx]) ? tr.sources[idx] : tr.sources[0];
+}
+
+async function probeTrackUrl(key) {
+  if (localBlobUrl[key] || resolvedTrackUrl[key]) return resolvedTrackUrl[key] || localBlobUrl[key];
+  if (!/^https?:$/i.test(window.location.protocol)) return null;
+  const tr = CHEONTAE_TRACKS[key];
+  if (!tr || !tr.sources) return null;
+  for (let i = 0; i < tr.sources.length; i++) {
+    const url = tr.sources[i];
+    try {
+      const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      if (res.ok) {
+        resolvedTrackUrl[key] = url;
+        trackSourceIdx[key] = i;
+        trackExhausted[key] = false;
+        return url;
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+function safePlayAudio(audio) {
+  if (!audio) return;
+  const p = audio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      setAudioStatus("", false);
+      syncAnthemUI();
+    }).catch((err) => {
+      if (err && err.name === "NotAllowedError") {
+        setAudioStatus("브라우저 자동재생이 차단되었습니다. ▶ 재생 버튼을 한 번 더 눌러주세요.", false);
+      } else if (trackExhausted[currentTrackKey]) {
+        const tr = CHEONTAE_TRACKS[currentTrackKey];
+        setAudioStatus("음원 파일 없음: 같은 폴더에 " + (tr ? tr.expectedFiles : "MP3 파일") + " 업로드가 필요합니다.", true);
+      }
+      syncAnthemUI();
+    });
+  }
 }
 
 function initAnthemAudio() {
   if (anthemReady) return;
   const audio = document.getElementById("globalAnthemAudio");
   if (!audio) return;
-  audio.src = getTrackUrl(currentTrackKey);
   audio.loop = true;
   audio.volume = 0.78;
   anthemReady = true;
@@ -5199,7 +5721,16 @@ function initAnthemAudio() {
   }
 
   audio.addEventListener("loadedmetadata", () => {
+    trackExhausted[currentTrackKey] = false;
+    setAudioStatus("", false);
     if (durEl) durEl.textContent = fmtT(audio.duration);
+  });
+  audio.addEventListener("canplay", () => {
+    trackExhausted[currentTrackKey] = false;
+    setAudioStatus("", false);
+    if (wantAutoPlay && audio.paused) {
+      safePlayAudio(audio);
+    }
   });
   audio.addEventListener("timeupdate", () => {
     if (curEl) curEl.textContent = fmtT(audio.currentTime);
@@ -5216,14 +5747,22 @@ function initAnthemAudio() {
   audio.addEventListener("pause", syncAnthemUI);
   audio.addEventListener("ended", syncAnthemUI);
   audio.addEventListener("error", () => {
-    const tr = CHEONTAE_TRACKS[currentTrackKey];
+    const key = currentTrackKey;
+    if (localBlobUrl[key]) return;
+    resolvedTrackUrl[key] = null;
+    const tr = CHEONTAE_TRACKS[key];
     if (!tr || !tr.sources) return;
-    const nextIdx = (trackSourceIdx[currentTrackKey] || 0) + 1;
+    const nextIdx = (trackSourceIdx[key] || 0) + 1;
     if (nextIdx < tr.sources.length) {
-      trackSourceIdx[currentTrackKey] = nextIdx;
-      audio.src = getTrackUrl(currentTrackKey);
+      trackSourceIdx[key] = nextIdx;
+      audio.src = getTrackUrl(key);
       audio.load();
-      if (wantAutoPlay) audio.play().catch(() => {});
+    } else {
+      trackExhausted[key] = true;
+      if (wantAutoPlay) {
+        setAudioStatus("음원 파일 없음: 같은 폴더에 " + tr.expectedFiles + " 업로드가 필요합니다.", true);
+      }
+      syncAnthemUI();
     }
   });
 
@@ -5237,8 +5776,52 @@ function initAnthemAudio() {
       audio.volume = parseFloat(vol.value);
     });
   }
+
+  // On HTTP/HTTPS (GitHub Pages), pre-resolve working MP3 paths so 1st click plays immediately
+  if (/^https?:$/i.test(window.location.protocol)) {
+    probeTrackUrl(currentTrackKey).then((url) => {
+      if (url && !audio.getAttribute("src")) {
+        audio.src = url;
+        audio.load();
+      } else if (!audio.getAttribute("src")) {
+        audio.src = getTrackUrl(currentTrackKey);
+      }
+    });
+    CHEONTAE_TRACK_ORDER.forEach((k) => {
+      if (k !== currentTrackKey) probeTrackUrl(k);
+    });
+  } else {
+    audio.src = getTrackUrl(currentTrackKey);
+  }
+
   syncAnthemUI();
 }
+
+window.triggerLocalMp3Attach = function() {
+  const inp = document.getElementById("dockLocalMp3Input");
+  if (inp) inp.click();
+};
+
+window.handleLocalMp3Attach = function(ev) {
+  const file = ev && ev.target && ev.target.files && ev.target.files[0];
+  if (!file) return;
+  initAnthemAudio();
+  const audio = document.getElementById("globalAnthemAudio");
+  if (!audio) return;
+  if (localBlobUrl[currentTrackKey]) {
+    try { URL.revokeObjectURL(localBlobUrl[currentTrackKey]); } catch (_) {}
+  }
+  const blobUrl = URL.createObjectURL(file);
+  localBlobUrl[currentTrackKey] = blobUrl;
+  trackExhausted[currentTrackKey] = false;
+  wantAutoPlay = true;
+  audio.pause();
+  audio.src = blobUrl;
+  audio.load();
+  setAudioStatus("로컬 파일 연결 완료: " + file.name, false);
+  safePlayAudio(audio);
+  ev.target.value = "";
+};
 
 function syncAnthemUI() {
   const audio = document.getElementById("globalAnthemAudio");
@@ -5297,27 +5880,48 @@ window.selectAnthemTrack = function(key, autoPlay) {
   const changed = currentTrackKey !== key;
   currentTrackKey = key;
   wantAutoPlay = !!autoPlay;
-  if (changed) {
+  setAudioStatus("", false);
+  if (trackExhausted[key]) {
+    trackSourceIdx[key] = 0;
+    trackExhausted[key] = false;
+  }
+  const targetUrl = getTrackUrl(key);
+  if (changed || !audio.getAttribute("src") || audio.error) {
     audio.pause();
-    audio.src = getTrackUrl(key);
+    audio.src = targetUrl;
     audio.load();
-    audio.currentTime = 0;
   }
   if (autoPlay) {
-    audio.play().catch(() => {});
+    safePlayAudio(audio);
   }
   syncAnthemUI();
 };
 
+window.hideAnthemDock = function(hidden) {
+  const dock = document.getElementById("v23AnthemDock");
+  if (!dock) return;
+  dock.classList.toggle("dock-hidden", !!hidden);
+  if (hidden) {
+    const dr = document.getElementById("v24LyricsDrawer");
+    if (dr) dr.classList.remove("open");
+  }
+};
+
 window.playSpecificTrack = function(key) {
   initAnthemAudio();
+  hideAnthemDock(false);
   const audio = document.getElementById("globalAnthemAudio");
   if (!audio) return;
   if (currentTrackKey === key && !audio.paused) {
+    wantAutoPlay = false;
     audio.pause();
   } else {
     selectAnthemTrack(key, true);
-    toggleAnthemDockCollapse(false);
+    if (window.innerWidth > 768) {
+      toggleAnthemDockCollapse(false);
+    } else {
+      toggleAnthemDockCollapse(true);
+    }
   }
   syncAnthemUI();
 };
@@ -5330,11 +5934,22 @@ window.stepAnthemTrack = function(delta) {
 
 window.toggleGlobalAnthem = function(forcePlay) {
   initAnthemAudio();
+  hideAnthemDock(false);
   const audio = document.getElementById("globalAnthemAudio");
   if (!audio) return;
-  if (forcePlay === true) { wantAutoPlay = true; audio.play().catch(() => {}); }
-  else if (audio.paused) { wantAutoPlay = true; audio.play().catch(() => {}); }
-  else { wantAutoPlay = false; audio.pause(); }
+  if (forcePlay === true || audio.paused) {
+    wantAutoPlay = true;
+    if (trackExhausted[currentTrackKey] || audio.error || !audio.getAttribute("src")) {
+      trackSourceIdx[currentTrackKey] = 0;
+      trackExhausted[currentTrackKey] = false;
+      audio.src = getTrackUrl(currentTrackKey);
+      audio.load();
+    }
+    safePlayAudio(audio);
+  } else {
+    wantAutoPlay = false;
+    audio.pause();
+  }
   syncAnthemUI();
 };
 
@@ -5360,7 +5975,10 @@ window.toggleAnthemLyrics = function(forceState) {
 
 window.toggleAnthemDockCollapse = function(collapsed) {
   const dock = document.getElementById("v23AnthemDock");
-  if (dock) dock.classList.toggle("collapsed", !!collapsed);
+  if (dock) {
+    dock.classList.remove("dock-hidden");
+    dock.classList.toggle("collapsed", !!collapsed);
+  }
 };
 
 window.openAnthemInTube = function() {
@@ -5370,7 +5988,7 @@ window.openAnthemInTube = function() {
   setTimeout(() => { selectAnthemTrack(currentTrackKey, true); }, 120);
 };
 
-setTimeout(initAnthemAudio, 300);
+setTimeout(initAnthemAudio, 150);
 
 // =========================================================================
 // v24.0 NATIVE PLATFORM UI RENDERERS (YouTube / IG / 20 Comms / X / Chat)
